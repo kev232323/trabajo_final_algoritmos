@@ -1,0 +1,195 @@
+{
+  "_type": "Project",
+  "name": "e-sports-model",
+  "ownedElements": [
+    {
+      "_id": "model_e_sports",
+      "_type": "UMLModel",
+      "name": "e-sports",
+      "ownedElements": [
+        {
+          "_id": "class_Usuario",
+          "_type": "UMLClass",
+          "name": "Usuario",
+          "attributes": [
+            {"_id":"u_id","_type":"UMLAttribute","name":"id","type":"int","visibility":"public"},
+            {"_id":"u_tipoDocumento","_type":"UMLAttribute","name":"tipoDocumento","type":"String","visibility":"public"},
+            {"_id":"u_numeroDocumento","_type":"UMLAttribute","name":"numeroDocumento","type":"String","visibility":"public"},
+            {"_id":"u_nombreCompleto","_type":"UMLAttribute","name":"nombreCompleto","type":"String","visibility":"public"},
+            {"_id":"u_edad","_type":"UMLAttribute","name":"edad","type":"int","visibility":"public"},
+            {"_id":"u_sexo","_type":"UMLAttribute","name":"sexo","type":"String","visibility":"public"},
+            {"_id":"u_comuna","_type":"UMLAttribute","name":"comuna","type":"String","visibility":"public"},
+            {"_id":"u_barrio","_type":"UMLAttribute","name":"barrio","type":"String","visibility":"public"},
+            {"_id":"u_direccion","_type":"UMLAttribute","name":"direccion","type":"String","visibility":"public"},
+            {"_id":"u_telefonos","_type":"UMLAttribute","name":"telefonos","type":"List<String>","visibility":"public"},
+            {"_id":"u_redesSociales","_type":"UMLAttribute","name":"redesSociales","type":"List<String>","visibility":"public"},
+            {"_id":"u_tipoUsuario","_type":"UMLAttribute","name":"tipoUsuario","type":"String","visibility":"public"},
+            {"_id":"u_username","_type":"UMLAttribute","name":"username","type":"String","visibility":"public"},
+            {"_id":"u_password","_type":"UMLAttribute","name":"password","type":"String","visibility":"public"},
+            {"_id":"u_padreAcudiente","_type":"UMLAttribute","name":"padreAcudiente","type":"String","visibility":"public"},
+            {"_id":"u_trofeos","_type":"UMLAttribute","name":"trofeos","type":"List<Trofeo>","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"u_getId","_type":"UMLOperation","name":"getId","visibility":"public"},
+            {"_id":"u_setId","_type":"UMLOperation","name":"setId","visibility":"public"},
+            {"_id":"u_gettersSetters","_type":"UMLOperation","name":"[getters/setters for all attributes]","visibility":"public"},
+            {"_id":"u_addTrofeo","_type":"UMLOperation","name":"addTrofeo(trofeo)","visibility":"public"},
+            {"_id":"u_removeTrofeo","_type":"UMLOperation","name":"removeTrofeo(trofeoId)","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_Atleta",
+          "_type": "UMLClass",
+          "name": "Atleta",
+          "attributes": [
+            {"_id":"a_equipoId","_type":"UMLAttribute","name":"equipoId","type":"int","visibility":"public"},
+            {"_id":"a_horasEntrenadas","_type":"UMLAttribute","name":"horasEntrenadas","type":"double","visibility":"public"},
+            {"_id":"a_puntosExperiencia","_type":"UMLAttribute","name":"puntosExperiencia","type":"int","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"a_getEquipoId","_type":"UMLOperation","name":"getEquipoId","visibility":"public"},
+            {"_id":"a_setEquipoId","_type":"UMLOperation","name":"setEquipoId","visibility":"public"},
+            {"_id":"a_addHoras","_type":"UMLOperation","name":"addHorasEntrenadas(h)","visibility":"public"},
+            {"_id":"a_addPuntos","_type":"UMLOperation","name":"addPuntosExperiencia(p)","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_Entrenador",
+          "_type": "UMLClass",
+          "name": "Entrenador",
+          "attributes": [
+            {"_id":"e_especialidad","_type":"UMLAttribute","name":"especialidad","type":"String","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"e_getEspecialidad","_type":"UMLOperation","name":"getEspecialidad","visibility":"public"},
+            {"_id":"e_setEspecialidad","_type":"UMLOperation","name":"setEspecialidad","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_Trofeo",
+          "_type": "UMLClass",
+          "name": "Trofeo",
+          "attributes": [
+            {"_id":"t_id","_type":"UMLAttribute","name":"id","type":"int","visibility":"public"},
+            {"_id":"t_nombre","_type":"UMLAttribute","name":"nombre","type":"String","visibility":"public"},
+            {"_id":"t_puntos","_type":"UMLAttribute","name":"puntosParaAdquirir","type":"int","visibility":"public"},
+            {"_id":"t_juegoId","_type":"UMLAttribute","name":"juegoId","type":"int","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"t_getId","_type":"UMLOperation","name":"getId","visibility":"public"},
+            {"_id":"t_setId","_type":"UMLOperation","name":"setId","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_EquipoJuego",
+          "_type": "UMLClass",
+          "name": "EquipoJuego",
+          "attributes": [
+            {"_id":"eq_id","_type":"UMLAttribute","name":"id","type":"int","visibility":"public"},
+            {"_id":"eq_nombre","_type":"UMLAttribute","name":"nombre","type":"String","visibility":"public"},
+            {"_id":"eq_juegoId","_type":"UMLAttribute","name":"juegoId","type":"int","visibility":"public"},
+            {"_id":"eq_horasJuego","_type":"UMLAttribute","name":"horasJuego","type":"double","visibility":"public"},
+            {"_id":"eq_jugadores","_type":"UMLAttribute","name":"jugadores","type":"List<int>","visibility":"public"},
+            {"_id":"eq_trofeos","_type":"UMLAttribute","name":"trofeos","type":"List<Trofeo>","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"eq_addJugador","_type":"UMLOperation","name":"addJugador(atletaId)","visibility":"public"},
+            {"_id":"eq_removeJugador","_type":"UMLOperation","name":"removeJugador(atletaId)","visibility":"public"},
+            {"_id":"eq_addTrofeo","_type":"UMLOperation","name":"addTrofeo(trofeo)","visibility":"public"},
+            {"_id":"eq_calcularNivel","_type":"UMLOperation","name":"calculateNivel(userLookup)","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_Juego",
+          "_type": "UMLClass",
+          "name": "Juego",
+          "attributes": [
+            {"_id":"j_id","_type":"UMLAttribute","name":"id","type":"int","visibility":"public"},
+            {"_id":"j_nombre","_type":"UMLAttribute","name":"nombre","type":"String","visibility":"public"},
+            {"_id":"j_esrb","_type":"UMLAttribute","name":"calificacionESRB","type":"String","visibility":"public"},
+            {"_id":"j_estudio","_type":"UMLAttribute","name":"estudio","type":"String","visibility":"public"},
+            {"_id":"j_plataformas","_type":"UMLAttribute","name":"plataformas","type":"List<int>","visibility":"public"},
+            {"_id":"j_numeroJugadores","_type":"UMLAttribute","name":"numeroJugadores","type":"int","visibility":"public"},
+            {"_id":"j_tipo","_type":"UMLAttribute","name":"tipo","type":"String","visibility":"public"},
+            {"_id":"j_totalExistencias","_type":"UMLAttribute","name":"totalExistencias","type":"int","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"j_getId","_type":"UMLOperation","name":"getId","visibility":"public"},
+            {"_id":"j_setId","_type":"UMLOperation","name":"setId","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_Plataforma",
+          "_type": "UMLClass",
+          "name": "Plataforma",
+          "attributes": [
+            {"_id":"p_id","_type":"UMLAttribute","name":"id","type":"int","visibility":"public"},
+            {"_id":"p_nombre","_type":"UMLAttribute","name":"nombre","type":"String","visibility":"public"},
+            {"_id":"p_marca","_type":"UMLAttribute","name":"marca","type":"String","visibility":"public"},
+            {"_id":"p_consolas","_type":"UMLAttribute","name":"consolas","type":"List<int>","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"p_addConsola","_type":"UMLOperation","name":"addConsola(consolaId)","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_Consola",
+          "_type": "UMLClass",
+          "name": "Consola",
+          "attributes": [
+            {"_id":"c_id","_type":"UMLAttribute","name":"id","type":"int","visibility":"public"},
+            {"_id":"c_numSerie","_type":"UMLAttribute","name":"numeroSerie","type":"String","visibility":"public"},
+            {"_id":"c_nombre","_type":"UMLAttribute","name":"nombre","type":"String","visibility":"public"},
+            {"_id":"c_totalExistentes","_type":"UMLAttribute","name":"totalExistentes","type":"int","visibility":"public"},
+            {"_id":"c_ip","_type":"UMLAttribute","name":"ipAddress","type":"String","visibility":"public"},
+            {"_id":"c_macWired","_type":"UMLAttribute","name":"macWired","type":"String","visibility":"public"},
+            {"_id":"c_macWireless","_type":"UMLAttribute","name":"macWireless","type":"String","visibility":"public"},
+            {"_id":"c_totalControles","_type":"UMLAttribute","name":"totalControles","type":"int","visibility":"public"},
+            {"_id":"c_plataformaId","_type":"UMLAttribute","name":"plataformaId","type":"int","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"c_getId","_type":"UMLOperation","name":"getId","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_Control",
+          "_type": "UMLClass",
+          "name": "Control",
+          "attributes": [
+            {"_id":"ctl_id","_type":"UMLAttribute","name":"id","type":"int","visibility":"public"},
+            {"_id":"ctl_numSerie","_type":"UMLAttribute","name":"numeroSerie","type":"String","visibility":"public"},
+            {"_id":"ctl_plataformaId","_type":"UMLAttribute","name":"plataformaId","type":"int","visibility":"public"},
+            {"_id":"ctl_tipoControl","_type":"UMLAttribute","name":"tipoControl","type":"String","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"ctl_getId","_type":"UMLOperation","name":"getId","visibility":"public"}
+          ]
+        },
+        {
+          "_id": "class_SesionEntrenamiento",
+          "_type": "UMLClass",
+          "name": "SesionEntrenamiento",
+          "attributes": [
+            {"_id":"s_id","_type":"UMLAttribute","name":"id","type":"int","visibility":"public"},
+            {"_id":"s_fecha","_type":"UMLAttribute","name":"fechaAgendamiento","type":"Date","visibility":"public"},
+            {"_id":"s_horaInicio","_type":"UMLAttribute","name":"horaInicio","type":"String","visibility":"public"},
+            {"_id":"s_horaFin","_type":"UMLAttribute","name":"horaFin","type":"String","visibility":"public"},
+            {"_id":"s_juegoId","_type":"UMLAttribute","name":"juegoId","type":"int","visibility":"public"},
+            {"_id":"s_arbitroId","_type":"UMLAttribute","name":"arbitroId","type":"int","visibility":"public"},
+            {"_id":"s_participantes","_type":"UMLAttribute","name":"participanteIds","type":"List<int>","visibility":"public"},
+            {"_id":"s_tipoParticipante","_type":"UMLAttribute","name":"tipoParticipante","type":"String","visibility":"public"},
+            {"_id":"s_status","_type":"UMLAttribute","name":"status","type":"String","visibility":"public"}
+          ],
+          "operations": [
+            {"_id":"s_schedule","_type":"UMLOperation","name":"schedule()","visibility":"public"},
+            {"_id":"s_cancel","_type":"UMLOperation","name":"cancel()","visibility":"public"},
+            {"_id":"s_close","_type":"UMLOperation","name":"close()","visibility":"public"},
+            {"_id":"s_assignExp","_type":"UMLOperation","name":"assignExperiencePoints(pointsPerHour,userLookup,teamLookup)","visibility":"public"}
+          ]
+        }
+      ],
+      "views": []
+    }
+  ],
+  
+}
