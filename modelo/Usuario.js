@@ -86,6 +86,7 @@ class Usuario {
       redesSociales: this.redesSociales,
       tipoUsuario: this.tipoUsuario,
       username: this.username,
+      password: this.password,
       padreAcudiente: this.padreAcudiente,
       trofeos: this.trofeos.map(t => t.getId ? t.getId() : t)
     }

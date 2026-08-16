@@ -37,9 +37,11 @@ class SesionEntrenamiento {
   setTipoParticipante(v) { this.tipoParticipante = v }
 
   getStatus() { return this.status }
+  setStatus(v) { this.status = v }
 
-  cancel() { this.status = 'cancelled' }
-  close() { this.status = 'closed' }
+  schedule() { this.status = 'scheduled'; return this }
+  cancel() { this.status = 'cancelled'; return this }
+  close() { this.status = 'closed'; return this }
 
   // Asignar puntos de experiencia: recibe una función para obtener atleta o equipo por id y asigna puntos
   assignExperiencePoints(pointsPerHour, userLookup, teamLookup) {
